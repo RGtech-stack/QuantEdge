@@ -3,11 +3,11 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
-data/
+/data/
 .env
 .env.*
 !.env.example
 *.parquet
 *.joblib
-models/
+/models/
 reports/*.html
