@@ -1,0 +1,54 @@
+as_of:
+slippage_bps: 5
+buy:
+  - name: stt_delivery
+    rate_bps:
+    flat_inr:
+    source: "TODO: NSE or government notice"
+  - name: brokerage
+    rate_bps:
+    flat_inr:
+    minimum_inr:
+    maximum_inr:
+    source: "TODO: broker pricing page"
+  - name: exchange_transaction_charge
+    rate_bps:
+    flat_inr:
+    source: "TODO: NSE"
+  - name: sebi_turnover_fee
+    rate_bps:
+    flat_inr:
+    source: "TODO: SEBI"
+  - name: stamp_duty
+    rate_bps:
+    flat_inr:
+    source: "TODO: government notice"
+sell:
+  - name: stt_delivery
+    rate_bps:
+    flat_inr:
+    source: "TODO: NSE or government notice"
+  - name: brokerage
+    rate_bps:
+    flat_inr:
+    minimum_inr:
+    maximum_inr:
+    source: "TODO: broker pricing page"
+  - name: exchange_transaction_charge
+    rate_bps:
+    flat_inr:
+    source: "TODO: NSE"
+  - name: sebi_turnover_fee
+    rate_bps:
+    flat_inr:
+    source: "TODO: SEBI"
+  - name: dp_charge
+    rate_bps:
+    flat_inr:
+    minimum_inr:
+    maximum_inr:
+    source: "TODO: broker and depository schedule"
+gst:
+  rate:
+  applies_to: [brokerage, exchange_transaction_charge, sebi_turnover_fee]
+  source: "TODO: official GST guidance"
