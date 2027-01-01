@@ -32,3 +32,21 @@ def load_verified(path: Path, manifest: Path) -> pd.DataFrame:
     if actual != expected[path.name]:
         raise ValueError(f"{path.name} changed since it was recorded; refusing to load")
     return pd.read_parquet(path)
+
+
+def verify_manifest(manifest: Path, raw_dir: Path) -> list[str]:
+    if not manifest.is_file():
+        return [f"manifest missing: {manifest}"]
+    entries = json.loads(manifest.read_text(encoding="utf-8"))
+    problems: list[str] = []
+    expected = {entry["file"]: entry["sha256"] for entry in entries}
+    for name, digest in expected.items():
+        path = raw_dir / name
+        if not path.is_file():
+            problems.append(f"missing file: {name}")
+        elif sha256_file(path) != digest:
+            problems.append(f"hash mismatch: {name}")
+    for path in sorted(raw_dir.glob("*.parquet")):
+        if path.name not in expected:
+            problems.append(f"unknown file: {path.name}")
+    return problems

@@ -203,6 +203,15 @@ def next_trial(path: Path, experiment: str) -> int:
     )
 
 
+def assert_holdout_available(path: Path, experiment: str) -> None:
+    for record in load_records(path):
+        if record["experiment"] == experiment and record["split"] == "holdout":
+            raise LogError(
+                f"holdout for '{experiment}' was already evaluated; "
+                "it may be read only once"
+            )
+
+
 def append_holdout(path: Path, record: Any) -> str:
     rec = validate_record(record)
     if rec["split"] != "holdout":
