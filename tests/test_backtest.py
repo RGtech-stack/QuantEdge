@@ -30,7 +30,6 @@ def test_stamp_duty_changes_buy_only():
     weights = pd.DataFrame({"A": [1.0, 0.0, 0.0]}, index=idx)
     cost_config = CostConfig(
         as_of=pd.Timestamp("2026-01-01").date(),
-        slippage_bps=0,
         buy=[CostComponent(name="stamp_duty", rate_bps=10, source="test")],
         sell=[CostComponent(name="stt_delivery", rate_bps=0, source="test")],
         gst=GSTConfig(rate=0.18, applies_to=["brokerage"], source="test"),

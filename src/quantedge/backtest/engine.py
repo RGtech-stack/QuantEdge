@@ -43,12 +43,18 @@ def run_backtest(
             buy_value = nav * buy_fraction.iloc[i]
             sell_value = nav * sell_fraction.iloc[i]
             cost_inr = cost_config.buy_cost_inr(
-                buy_value, buy_count
-            ) + cost_config.sell_cost_inr(sell_value, sell_count)
+                buy_value,
+                capital_inr=portfolio_value_inr,
+                order_count=buy_count,
+            ) + cost_config.sell_cost_inr(
+                sell_value,
+                capital_inr=portfolio_value_inr,
+                order_count=sell_count,
+            )
             slippage_inr = (
                 nav
                 * (buy_fraction.iloc[i] + sell_fraction.iloc[i])
-                * cost_config.slippage_bps
+                * slippage_bps
                 / 10_000.0
             )
             cost.iloc[i] = (cost_inr + slippage_inr) / nav
