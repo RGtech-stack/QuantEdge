@@ -1,0 +1,23 @@
+﻿ M config/costs_india.yaml
+ M src/quantedge/backtest/engine.py
+ M src/quantedge/cli.py
+ M src/quantedge/config.py
+ M src/quantedge/data/integrity.py
+ M src/quantedge/experiments/log.py
+ M tests/test_backtest.py
+ M tests/test_config.py
+?? config/preregistration.yaml
+?? config/universe.yaml
+?? docs/evidence/
+?? src/quantedge/gitstate.py
+?? tests/test_gitstate.py
+?? tests/test_runner_cli.py
+ config/costs_india.yaml          |   1 -
+ src/quantedge/backtest/engine.py |  12 +-
+ src/quantedge/cli.py             | 377 +++++++++++++++++++++++++++++++++++++++
+ src/quantedge/config.py          |  61 +++++--
+ src/quantedge/data/integrity.py  |  18 ++
+ src/quantedge/experiments/log.py |   9 +
+ tests/test_backtest.py           |   1 -
+ tests/test_config.py             |  61 ++++++-
+ 8 files changed, 515 insertions(+), 25 deletions(-)

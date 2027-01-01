@@ -1,0 +1,43 @@
+QuantEdge starting-state evidence
+Date (UTC): 2027-01-01
+
+Local HEAD: 0f9433b2b8e255f947647f1620f9d1d8a2834c1c
+Branch: main
+Origin: https://github.com/RGtech-stack/QuantEdge.git
+
+Recent local commits:
+0f9433b Remove duplicate nested data and model packages
+18dd24a Align project layout at repository root and restore ignored packages
+10de2ff Merge QuantEdge repository README
+6f41a6d Add QuantEdge scaffold: validation, data integrity, research modules and tests
+8434079 Add pre-registration: question, periods, cost rules, trial budget
+
+Remote main:
+0f9433b2b8e255f947647f1620f9d1d8a2834c1c refs/heads/main
+
+Gitleaks version: 8.30.1
+Gitleaks full-history result: 5 commits scanned; no leaks found.
+
+Tests:
+47 passed in 20.10s
+
+Ruff:
+All checks passed.
+
+Mypy:
+Success: no issues found in 25 source files.
+
+Working-tree state at verification:
+## main
+ M config/costs_india.yaml
+ M src/quantedge/backtest/engine.py
+ M src/quantedge/cli.py
+ M src/quantedge/config.py
+ M src/quantedge/data/integrity.py
+ M src/quantedge/experiments/log.py
+ M tests/test_config.py
+?? config/preregistration.yaml
+?? config/universe.yaml
+?? src/quantedge/gitstate.py
+?? tests/test_gitstate.py
+?? tests/test_runner_cli.py
