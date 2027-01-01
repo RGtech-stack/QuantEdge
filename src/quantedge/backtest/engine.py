@@ -1,16 +1,18 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Literal
+
 import pandas as pd
 
-from quantedge.config import CostConfig
+TradeCost = Callable[[Literal["buy", "sell"], float, int], float]
 
 
 def run_backtest(
     close: pd.DataFrame,
     target_weights: pd.DataFrame,
-    cost_bps_one_way: float = 0.0,
+    trade_cost: TradeCost | None = None,
     slippage_bps: float = 0.0,
-    cost_config: CostConfig | None = None,
     portfolio_value_inr: float = 1.0,
 ) -> pd.DataFrame:
     if (target_weights < 0).any().any():
@@ -33,31 +35,23 @@ def run_backtest(
     nav = portfolio_value_inr
     net = gross.copy()
     for i, date in enumerate(close.index):
-        if cost_config is None:
-            cost.iloc[i] = (
-                turnover.iloc[i] * (cost_bps_one_way + slippage_bps) / 10_000.0
-            )
-        else:
-            buy_count = int((weight_changes.iloc[i] > 0).sum())
-            sell_count = int((weight_changes.iloc[i] < 0).sum())
-            buy_value = nav * buy_fraction.iloc[i]
-            sell_value = nav * sell_fraction.iloc[i]
-            cost_inr = cost_config.buy_cost_inr(
-                buy_value,
-                capital_inr=portfolio_value_inr,
-                order_count=buy_count,
-            ) + cost_config.sell_cost_inr(
-                sell_value,
-                capital_inr=portfolio_value_inr,
-                order_count=sell_count,
-            )
-            slippage_inr = (
-                nav
-                * (buy_fraction.iloc[i] + sell_fraction.iloc[i])
-                * slippage_bps
-                / 10_000.0
-            )
-            cost.iloc[i] = (cost_inr + slippage_inr) / nav
+        buy_count = int((weight_changes.iloc[i] > 0).sum())
+        sell_count = int((weight_changes.iloc[i] < 0).sum())
+        buy_value = nav * buy_fraction.iloc[i]
+        sell_value = nav * sell_fraction.iloc[i]
+        cost_inr = 0.0
+        if trade_cost is not None:
+            if buy_count:
+                cost_inr += trade_cost("buy", buy_value, buy_count)
+            if sell_count:
+                cost_inr += trade_cost("sell", sell_value, sell_count)
+        slippage_inr = (
+            nav
+            * (buy_fraction.iloc[i] + sell_fraction.iloc[i])
+            * slippage_bps
+            / 10_000.0
+        )
+        cost.iloc[i] = (cost_inr + slippage_inr) / nav
         net.iloc[i] = gross.iloc[i] - cost.iloc[i]
         nav *= 1.0 + net.iloc[i]
     return pd.DataFrame(

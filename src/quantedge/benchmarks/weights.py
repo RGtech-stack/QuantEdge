@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 
@@ -22,3 +23,14 @@ def equal_weight_monthly(close: pd.DataFrame) -> pd.DataFrame:
                 weights.iloc[i, present] = 1.0 / n
     weights = weights.replace(0.0, float("nan")).ffill().fillna(0.0)
     return weights
+
+
+def monthly_equal_weights(close: pd.DataFrame) -> pd.DataFrame:
+    """Set equal weights on month-end dates among tickers with a price that day."""
+    month_ends = close.index.to_series().groupby(close.index.to_period("M")).max()
+    weights = pd.DataFrame(np.nan, index=close.index, columns=close.columns)
+    for date in month_ends:
+        live = close.loc[date].notna().astype(float)
+        count = live.sum()
+        weights.loc[date] = live / count if count > 0 else 0.0
+    return weights.ffill().fillna(0.0)
